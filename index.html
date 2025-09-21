@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animación</title>
+<title>Wait Animación</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="text-container">
+    <div class="line">Espera...</div>
+    <div class="line">¡Ellos no te aman como yo te amo!</div>
+  </div>
+
+  <div class="gif-container">
+    <img src="https://media.tenor.com/k3Lj7gb7FwUAAAAM/wait-they-don%27t-love.gif" alt="GIF animado">
+  </div>
+   
+  <div class="click-prompt">Haz clic para continuar...</div>
+
+  <audio id="background-audio" src="img/audio.mp3" preload="auto"></audio>
+
+  
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+  const audio = document.getElementById("background-audio");
+
+  const playAudio = () => {
+    audio.play().catch(() => {
+      console.log("El navegador bloqueó la reproducción automática.");
+      // Aquí podemos intentar con un evento de clic, si el audio está bloqueado.
+      document.addEventListener("click", () => {
+        audio.play().catch(() => {
+          console.log("El audio aún no se puede reproducir.");
+        });
+      }, { once: true });
+    });
+  };
+
+  // Intenta reproducir el audio al cargar la página
+  playAudio();
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+        const audio = document.getElementById("background-audio");
+        const textContainer = document.querySelector(".text-container");
+        const gifContainer = document.querySelector(".gif-container");
+
+        const showContent = () => {
+            textContainer.style.display = "block";
+            gifContainer.style.display = "block";
+            audio.play().catch(() => {
+                console.log("El navegador bloqueó la reproducción automática.");
+            });
+        };
+
+        // Oculta el contenido inicialmente
+        textContainer.style.display = "none";
+        gifContainer.style.display = "none";
+
+        // Muestra el contenido y reproduce el audio al hacer clic en cualquier parte de la página
+        document.addEventListener("click", showContent, { once: true });
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const clickPrompt = document.querySelector(".click-prompt");
+        const textContainer = document.querySelector(".text-container");
+        const gifContainer = document.querySelector(".gif-container");
+
+        const showContent = () => {
+            textContainer.style.display = "block";
+            gifContainer.style.display = "block";
+            clickPrompt.style.display = "none";
+        };
+
+        textContainer.style.display = "none";
+        gifContainer.style.display = "none";
+
+        document.addEventListener("click", showContent, { once: true });
+    });
+</script>
+
+</body>
+</html> 
